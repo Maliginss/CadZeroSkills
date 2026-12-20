@@ -1,0 +1,7 @@
+interface:
+  display_name: "CadZeroSkills"
+  short_description: "Проверенные приёмы моделирования в CadZero"
+  default_prompt: "Используй $cadzero-skills для сборки и проверки модели в CadZero."
+
+policy:
+  allow_implicit_invocation: true

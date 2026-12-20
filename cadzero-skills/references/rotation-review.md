@@ -1,0 +1,32 @@
+# Moving-part motion review
+
+Review motion in a separate pass after checking the static assembly. For a solid of revolution, even a complex one, do not perform a spin test around its axis: measure the complete profile and outer boundaries, centreline, and required clearances. Spinning does not change that geometry. When needed, assess the geometric path of asymmetric parts and hinged assemblies. For linear travel of a sliding door, hatch, drawer, or quill, use the **Pull** tool on the moving part itself. Neither boundary measurements nor editor movement proves a working bearing, hinge, transmission, or sufficient strength; final functional tests are at the user's discretion.
+
+## Review sequence
+
+1. Check the scene inventory and record the starting pose. Identify the fixed body and the part that should move. Test the moving part itself, not the whole model. If the part contains several rigidly linked pieces, select only that smallest moving subassembly. If the outer assembly prevents selection, ungroup it through the normal editor operation and restore it after the test.
+2. Identify the motion type first. **Axial spin** of a drill bit, spindle, shaft, or wheel follows the part's longitudinal axis. **Hinge movement** of a lid or arm follows the joint axis. Do not substitute one axis for the other. For any solid of revolution, simple or complex, skip the axial spin test: measure its complete profile, outer boundaries, centreline, and clearances. If an asymmetric part or linked assembly's path matters for clearances or collisions, review that path separately. For ordinary linear travel of a door, hatch, or drawer, use the **Pull** tool on the moving part itself.
+3. For a geometric trajectory review, define the axis and pivot from the design: direction, hinge line or centre, starting pose, and required range. Do not substitute the bounding-box centre for an axis. For a solid of revolution, measure its longitudinal centreline and check it against the mating bore or bearing axis without spinning it.
+4. Check initial intersections and neighbouring parts before movement. For a geometric trajectory review of a hinged or asymmetric part, assess the whole path, not only the endpoints. Pendulum-like motion is uncommon and usually uses a multi-part assembly: move only its smallest rigid subassembly; if links move relative to one another, review each link separately around its axis. For ordinary linear travel of a door, hatch, or drawer, use **Pull** along the guides. Trajectory review checks geometric clearance, not mechanism operation.
+5. For a geometric trajectory review, move only the needed part or smallest rigid subassembly through the required range in controlled small steps. After each step inspect contact, visible clearance, axis alignment, handles or fittings, and world-space bounds. Keep the part above the work plane and inside the scene. With **Pull**, inspect the guides and full available travel.
+6. If the user chooses a trajectory review for an asymmetric part, remember that the editor command checks only the selected geometry's pose. It does not prove linked movement, bearing operation, or kinematic constraints.
+7. Stop at a collision warning. Record the intersecting parts and angle; do not bypass the warning by rotating around a different axis or continue before checking the geometry and pivot.
+8. If a trajectory was reviewed, return the part to its original pose and verify that coordinates and orientation are restored. If the full range cannot be reached without collision, record the limit and cause; never force the part through a warning.
+
+## Evidence to record
+
+Record the measured boundaries, profile, centreline, and clearances. If the user chooses to review a path, also record the axis, pivot, starting and ending poses, range, collisions, and smallest visible clearance. For a solid of revolution, state that no axial spin test was performed because that rotation leaves its geometry unchanged. Distinguish boundary measurements, a path demonstration, and a real constrained mechanism; one does not prove the others.
+
+Leave final operating-mechanism tests to the user's discretion. When only boundaries were measured, include this warning: “No rotation test was performed: axial spin does not change the geometric boundary of a solid of revolution. The profile and clearances were measured; bearing and mechanism operation remain unverified.”
+
+## Recommended order for the first tests
+
+1. Start with one accessible part. For a solid of revolution, including a complex spindle, measure the profile, outer boundaries, centreline, and clearances along its full length; do not perform an axial spin test. If an asymmetric shape affects clearance, review its geometric path separately.
+2. For a cylindrical wheel, roller, or drum, measure its complete profile, axis, and clearances along its full length without a spin test. The user may perform any final rolling or conveying test separately.
+3. For asymmetric assemblies such as a gear pair, review the geometric path of the relevant part or smallest subassembly, watch the meshing path, and stop at any collision. This does not replace final mechanism testing.
+4. For a turntable with an axisymmetric disc, measure the disc boundaries without an axial spin test; if the clamps move with the platform, review the path of that smallest asymmetric assembly. Check the geometric path of a hinged lamp arm separately from linear travel.
+5. Do not review the chest-lid path until the known collision with both hinges has been resolved. First identify and correct the axis/geometry; after correction, check the lid's geometric path using only its smallest subassembly and stop at any collision warning. Leave hinge operation to the user.
+
+Check quill feed, vise-jaw travel, and drawer extension with the **Pull** tool as separate linear movements, not as rotations. Work with one ungrouped moving part: if an outer group blocks selection, temporarily ungroup it and move only the needed part. Check the full guided travel and stop at a collision.
+
+Good first examples are boundary measurements of a spindle and its centreline, followed by quill feed with **Pull**. For a lamp-arm geometry review, follow the path of the relevant arm or smallest rigid subassembly. Do not force the chest lid through its already reported collision: first check the hinge-axis coordinates, hinge shape, and hinge placement; after correction, check geometric clearance along its path, leaving hinge operation to the user.

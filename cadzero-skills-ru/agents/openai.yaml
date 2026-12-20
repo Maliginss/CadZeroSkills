@@ -1,0 +1,7 @@
+interface:
+  display_name: "CadZeroSkills — русский"
+  short_description: "Практика быстрого и точного моделирования в CadZero"
+  default_prompt: "Используй $cadzero-skills-ru для сборки и проверки модели в CadZero."
+
+policy:
+  allow_implicit_invocation: true
