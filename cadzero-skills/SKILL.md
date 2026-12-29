@@ -92,7 +92,9 @@ If one option fits the stated constraints, explain why. If several reasonable so
 
 ## Workflow
 
-Use the intensive method by default: finish the virtual decomposition, parts schedule, scale, and reverse build order before adding geometry. Follow [the parametric-portrait method](references/parametric-portrait.md); do not turn scene construction into incremental guessing.
+For multipart models, keep an [assembly card](references/reference-driven-modeling-workflow.md#assembly-card) even for text-only requests. Start with simple solids. Check major proportions, then one representative module, then repeats and interfaces. Retain the source parts. On mismatch, correct the earliest failed stage and recompute dependent parts.
+
+Use the intensive method by default: finish the virtual decomposition, parts schedule, scale, and reverse build order before adding geometry. For models from references, follow the [single source-to-silhouette-to-assembly workflow](references/reference-driven-modeling-workflow.md). [Parametric portrait](references/parametric-portrait.md) remains the detailed decomposition and parts-schedule method; [CadZero view from the outside](references/cadzero-outside-review.md) remains a separate independent final review.
 
 For a practice set, limit the largest dimension of each model, including height, to 20% of the work plane side. Include space for an open door or extended drawer. Before assembly, use `practiceScale(sideMm, {x,y,z})` in `scripts/assembly-check.mjs`. Apply its factor to dimensions, offsets from a common anchor, holes, clearances and travel. If reduced, add the resulting percentage of the original size to the group name. On a 1200 mm plane a 480 mm cabinet fits the 240 mm limit at 50%. Recheck overall bounds after assembly. Preserve requested dimensions on actual design work.
 
@@ -169,8 +171,12 @@ For a prepared, straightforward primitive-based exercise, aim to place and assem
 - [Additional assembly variants](references/assembly-variants.md)
 - [Stage two: training with Thingiverse models](references/thingiverse-training.md)
 - [CadZero MCP connection recovery](references/mcp-connection-recovery.md)
+- [Complex polygonal assembly practices](references/polygonal-assembly-practices.md)
 
 
 ## License
 
 See [LICENSE.md](LICENSE.md) for permissions and restrictions.
+
+
+For the Parts modeling technique based on measurements, use [part templates](references/part-templates.md).
