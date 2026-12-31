@@ -90,6 +90,12 @@ Run a short outside review of the silhouette at this gate. If a critical part lo
 
 **Gate:** every required check has direct evidence or an explicit **not checked** label.
 
+### Reviewing panel rows and bends
+
+1. Compare both revisions at the same scale and camera angle. Check row endpoints, count, gaps and slope in two views. For a diagonal row, align both edges of each panel with the shared slope to prevent a stair-step outline from above.
+2. Test one panel before mirroring. In a closed indexed mesh with shared vertices each directed edge must have exactly one reverse partner. If fan triangulation violates this at a concave bend, split the profile into convex sections at the bend and recheck both mirrored copies.
+3. Check clearances, self-intersections and support contacts separately. Edge pairing alone cannot prove printability.
+
 ## 7. Check materials and appearance
 
 Assign color after the shape pass. Inspect it in the lit scene, not only in the palette. Turn the mesh overlay off to judge silhouette and on to find gaps or coarse areas. Check that dark material does not hide the main surfaces and that small contrasting details do not accidentally change the silhouette.

@@ -5,6 +5,8 @@ description: Plan and build editable 3D models in CadZero from text, dimensions,
 
 # CadZeroSkills
 
+Start with the [CadZeroSkills workflow](ai_workflows/self_correction_loop.md). Use one model record throughout both review stages. For separable models these rules override merging examples.
+
 ## Public skill and source provenance
 
 CadZeroSkills is a free modeling skill, not a catalog of finished models. Its transferable principles may be used in other CAD environments. When working in CadZero, first use suitable native tools, MCP commands, and CadZero terminology so the route is more direct and precise. Do not create artificial restrictions against other CAD systems.

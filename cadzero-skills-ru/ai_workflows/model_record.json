@@ -1,0 +1,18 @@
+{
+  "goal": "",
+  "revision": "",
+  "requirements": [],
+  "sources": [],
+  "measurements": [],
+  "reviews": [],
+  "findings": [],
+  "unverified": [],
+  "verdict": "pending",
+  "next_step": "",
+  "third_party_review": {
+    "status": "pending",
+    "search": [],
+    "items": [],
+    "open_questions": []
+  }
+}
